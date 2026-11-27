@@ -1,0 +1,10 @@
+*.class
+out/
+bin/
+target/
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.env
+config.local.properties
