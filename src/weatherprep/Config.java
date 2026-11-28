@@ -1,5 +1,7 @@
 package weatherprep;
+
 public class Config {
-public static final double DEFAULT_LAT = 38.6631;
-public static final double DEFAULT_LON = -90.5771;
+    // Default to Purdue University coordinates so data can be pulled from somewhere
+    public static final double DEFAULT_LAT = 40.4240;
+    public static final double DEFAULT_LON = -86.9290;
 }
