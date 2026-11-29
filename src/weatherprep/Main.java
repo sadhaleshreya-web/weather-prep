@@ -5,13 +5,26 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         try {
-            Config.Location location = Config.resolveLocation(args);
+            Geocoder.ResolvedLocation target;
+            if (args.length == 0) {
+                Config.Location fallback = Config.resolveLocation(args);
+                target = new Geocoder.ResolvedLocation("West Lafayette, US", fallback.latitude(), fallback.longitude());
+            } else if (args.length == 1) {
+                Geocoder geocoder = new Geocoder();
+                target = geocoder.lookupCity(args[0]);
+            } else if (args.length == 2) {
+                Config.Location coords = Config.resolveLocation(args);
+                target = new Geocoder.ResolvedLocation("Custom Coordinates", coords.latitude(), coords.longitude());
+            } else {
+                throw new IllegalArgumentException("Usage: weatherprep.Main [city | latitude longitude]");
+            }
+
             WeatherClient client = new WeatherClient();
-            String json = client.fetchForecastJson(location.latitude(), location.longitude());
+            String json = client.fetchForecastJson(target.latitude(), target.longitude());
             WeatherReport report = WeatherParser.parse(json);
             List<String> gear = GearAdvisor.recommendGear(report);
 
-            System.out.printf("Location:     %.4f, %.4f%n", location.latitude(), location.longitude());
+            System.out.printf("Location:     %s (%.4f, %.4f)%n", target.label(), target.latitude(), target.longitude());
             System.out.printf("Current Temp: %.1f°F (High: %.1f°F / Low: %.1f°F)%n",
                     report.currentTempF(), report.todayMaxTempF(), report.todayMinTempF());
             System.out.printf("Wind Speed:   %.1f mph%n", report.windSpeedMph());
@@ -23,7 +36,6 @@ public class Main {
                 System.out.println("  - " + item);
             }
         } catch (Exception e) {
-            // Print a concise message and exit non-zero so shell scripts/callers can detect failure cleanly.
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
         }
