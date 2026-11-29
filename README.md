@@ -18,7 +18,6 @@ WeatherPrep is organized into focused classes inside `src/weatherprep`:
 - **`Geocoder`**: Resolves a city name into coordinates using the Open-Meteo Geocoding API when a single city argument is passed.
 - **`Main`**: Coordinates the workflow, prints the forecast summary and recommended gear list, and handles errors with clean messages and non-zero exit codes.
 
-![WeatherPrep System Architecture](docs/architecture.png)
 
 ## Tech Stack
 
