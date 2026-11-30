@@ -78,4 +78,4 @@ WeatherPrep is organized into focused classes inside `src/weatherprep`:
 
 ## Demo
 
-Watch the project walkthrough here: []()
+Watch the project walkthrough here: [WeatherPrep Video Walkthrough](https://drive.google.com/file/d/1r4XSqOk_R00exPkTkYHjgX7XVsVVGIcd/view?usp=sharing)
